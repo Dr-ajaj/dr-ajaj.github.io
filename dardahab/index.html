@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تحميل تطبيق دار دهب</title>
+<link rel="icon" href="icon.png">
+<style>
+  :root { --ivory:#faf6ec; --card:#fffdf7; --ink:#2a2418; --muted:#7a6f58; --gold:#b8892b; --line:#e8dfc8; }
+  * { box-sizing: border-box; }
+  body { margin:0; background:var(--ivory); color:var(--ink); font-family: "Segoe UI", Tahoma, "Noto Naskh Arabic", system-ui, sans-serif; line-height:1.8; }
+  main { max-width:560px; margin:0 auto; padding:32px 18px 56px; }
+  header { text-align:center; margin-bottom:24px; }
+  header img { width:96px; height:96px; border-radius:22px; box-shadow:0 6px 18px rgba(80,60,10,.18); }
+  h1 { margin:12px 0 2px; font-size:26px; }
+  .ver { color:var(--muted); font-size:14px; }
+  .card { background:var(--card); border:1px solid var(--line); border-radius:18px; padding:18px 18px 20px; margin:14px 0; }
+  .card.hl { border-color:var(--gold); box-shadow:0 0 0 2px rgba(184,137,43,.15); }
+  .card h2 { margin:0 0 8px; font-size:18px; }
+  .btn { display:block; text-align:center; text-decoration:none; background:var(--gold); color:#fff; padding:12px 18px; border-radius:999px; font-weight:600; margin-top:10px; }
+  .btn.alt { background:transparent; color:var(--gold); border:1.5px solid var(--gold); }
+  .btn[aria-disabled="true"] { opacity:.45; pointer-events:none; }
+  ol { padding-inline-start:22px; margin:8px 0; }
+  code, .url { direction:ltr; unicode-bidi:plaintext; display:block; background:#f3ecd9; border-radius:10px; padding:8px 10px; font-size:13px; word-break:break-all; user-select:all; margin:8px 0; }
+  .qr { text-align:center; } .qr img { width:180px; height:180px; background:#fff; padding:8px; border-radius:12px; border:1px solid var(--line); }
+  .note { color:var(--muted); font-size:13px; }
+  .soon { text-align:center; color:var(--muted); font-size:14px; display:none; margin-top:6px; }
+  details summary { cursor:pointer; color:var(--gold); font-weight:600; }
+  [hidden] { display:none !important; }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <img src="icon.png" alt="">
+    <h1 id="title">دار دهب</h1>
+    <div class="ver">الإصدار <span id="ver" dir="ltr">0.0.0</span></div>
+    <div class="soon" id="soon">الإصدار الأول قيد التجهيز، روابط التحميل ستظهر قريباً.</div>
+  </header>
+
+  <section class="card hl" id="c-join" hidden>
+    <h2>دعوة للانضمام</h2>
+    <p>نزّل التطبيق، اعمل حساب بإيميلك، وبعد تأكيد الإيميل اكتب رمز الدعوة بالتطبيق:</p>
+    <span class="url" id="join-code" style="text-align:center;font-size:22px;letter-spacing:4px"></span>
+    <p class="note">الرمز لمرة وحدة. بعد ما تكتبه بيوصل طلبك لصاحب المحل ليوافق عليه.</p>
+  </section>
+
+  <section class="card" id="c-android" data-os="android">
+    <h2>أندرويد</h2>
+    <a class="btn" id="l-android" href="#" aria-disabled="true">تحميل ملف APK</a>
+    <p class="note">بعد التحميل افتح الملف واسمح بالتثبيت من هذا المصدر عند الطلب.</p>
+  </section>
+
+  <section class="card" id="c-windows" data-os="windows">
+    <h2>ويندوز</h2>
+    <a class="btn" id="l-windows" href="#" aria-disabled="true">تحميل المثبّت (EXE)</a>
+    <a class="btn alt" id="l-winzip" href="#" aria-disabled="true" hidden>نسخة مضغوطة (ZIP)</a>
+  </section>
+
+  <section class="card" id="c-ios" data-os="ios">
+    <h2>آيفون / آيباد</h2>
+    <p>التطبيق يُثبَّت عبر <b>SideStore</b> (بدون متجر آبل).</p>
+    <ol>
+      <li>ثبّت SideStore مرة واحدة من الكمبيوتر حسب الدليل الرسمي: <span class="url">https://sidestore.io</span></li>
+      <li>افتح SideStore ثم Sources ثم زر +، والصق رابط المصدر التالي (أو امسح الرمز):</li>
+    </ol>
+    <span class="url" id="src-url">https://dr-ajaj.github.io/dardahab/sidestore-source.json</span>
+    <div class="qr"><img src="sidestore-qr.svg" alt="QR"></div>
+    <a class="btn" id="l-sidestore" href="#">فتح في SideStore</a>
+    <a class="btn alt" id="l-ipa" href="#" aria-disabled="true">تحميل ملف IPA مباشرة</a>
+    <p class="note">بعد إضافة المصدر اختر التطبيق ثم Install. التحديثات تظهر تلقائياً داخل SideStore.</p>
+  </section>
+
+  <p class="note" style="text-align:center"><a href="#" id="all" style="color:var(--gold)">عرض كل المنصات</a></p>
+</main>
+
+<script>
+(function () {
+  var ua = navigator.userAgent || "";
+  var os = /android/i.test(ua) ? "android"
+    : (/iPhone|iPad|iPod/i.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) ? "ios"
+    : /Windows/i.test(ua) ? "windows" : "all";
+
+  function show(target) {
+    document.querySelectorAll("section.card").forEach(function (s) {
+      s.hidden = target !== "all" && s.dataset.os !== target;
+      s.classList.toggle("hl", target !== "all" && s.dataset.os === target);
+    });
+  }
+  show(os);
+  document.getElementById("all").onclick = function (e) { e.preventDefault(); show("all"); };
+
+  function link(id, url) {
+    var a = document.getElementById(id);
+    if (!url) return;
+    a.href = url; a.removeAttribute("aria-disabled"); a.hidden = false;
+  }
+
+  var join = (new URLSearchParams(location.search).get("join") || "").toUpperCase().replace(/[^A-Z0-9]/g, "").slice(0, 12);
+  if (join.length >= 6) {
+    document.getElementById("join-code").textContent = join;
+    document.getElementById("c-join").hidden = false;
+  }
+
+  var base = location.href.replace(/[^\/]*$/, "");
+  var src = base + "sidestore-source.json";
+  document.getElementById("src-url").textContent = src;
+  var side = document.getElementById("l-sidestore");
+  side.href = "sidestore://source?url=" + encodeURIComponent(src);
+
+  fetch("latest.json", { cache: "no-store" }).then(function (r) { return r.json(); }).then(function (d) {
+    if (d.name_ar) { document.getElementById("title").textContent = d.name_ar; document.title = "تحميل تطبيق " + d.name_ar; }
+    document.getElementById("ver").textContent = d.version;
+    var p = d.platforms || {};
+    link("l-android", p.android && p.android.url);
+    link("l-windows", p.windows && (p.windows.installer_url || p.windows.url));
+    if (p.windows && p.windows.installer_url) link("l-winzip", p.windows.zip_url);
+    link("l-ipa", p.ios && p.ios.url);
+    if (!d.version || d.version === "0.0.0") document.getElementById("soon").style.display = "block";
+  }).catch(function () { document.getElementById("soon").style.display = "block"; });
+})();
+</script>
+</body>
+</html>
