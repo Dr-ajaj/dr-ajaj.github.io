@@ -2,11 +2,11 @@
   "shop": "dar_dahab",
   "name_ar": "دار دهب",
   "name_en": "Dar Dahab",
-  "version": "1.3.13",
-  "build": 27,
+  "version": "1.3.14",
+  "build": 28,
   "min_build": 14,
   "required": false,
-  "date": "2026-12-10T15:56:09Z",
+  "date": "2026-12-11T21:48:34Z",
   "release_page": "https://dr-ajaj.github.io/dardahab/",
   "page_url": "https://dr-ajaj.github.io/dardahab/",
   "sidestore_source": "https://dr-ajaj.github.io/dardahab/sidestore-source.json",
@@ -36,6 +36,13 @@
       "installer_url": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.13-setup.exe",
       "zip_url": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.13-windows.zip",
       "size": 15840958
+    },
+    "web": {
+      "version": "1.3.14",
+      "display_version": "1.3.14",
+      "build": 28,
+      "min_build": 14,
+      "url": "https://dr-ajaj.github.io/dardahab/app/"
     }
   },
   "coming_soon": [
