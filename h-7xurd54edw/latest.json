@@ -1,16 +1,16 @@
 {
   "name_ar": "قاعدة البيانات",
-  "version": "0.0.6",
-  "build": 6,
+  "version": "0.0.8",
+  "build": 8,
   "required": false,
-  "date": "2026-12-10T15:58:07Z",
+  "date": "2026-12-12T00:10:11Z",
   "page_url": "https://dr-ajaj.github.io/h-7xurd54edw/",
   "platforms": {
     "android": {
-      "version": "0.0.6",
-      "build": 6,
-      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.6.apk",
-      "size": 58117845
+      "version": "0.0.8",
+      "build": 8,
+      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.8.apk",
+      "size": 58217109
     },
     "windows": {
       "version": "0.0.6",
@@ -21,8 +21,8 @@
       "zip_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.6-windows.zip"
     },
     "web": {
-      "version": "0.0.7",
-      "build": 7,
+      "version": "0.0.8",
+      "build": 8,
       "url": "https://dr-ajaj.github.io/h-7xurd54edw/app/"
     },
     "macos": {

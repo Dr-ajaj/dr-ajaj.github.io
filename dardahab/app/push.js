@@ -25,6 +25,17 @@
   window.shopPush = {
     supported: () => 'serviceWorker' in navigator && 'PushManager' in window && 'Notification' in window,
     permission: () => ('Notification' in window ? Notification.permission : 'unsupported'),
+    // Like a normal app: asks ONCE by itself, on the user's first tap after
+    // sign-in (browsers only allow the question from a tap). Resolves with
+    // the permission after that tap; never asks again once answered.
+    autoAsk: () => new Promise((done) => {
+      if (!window.shopPush.supported() || Notification.permission !== 'default') return done(Notification.permission || 'unsupported');
+      const once = () => {
+        document.removeEventListener('pointerup', once, true);
+        Notification.requestPermission().then(done, () => done('default'));
+      };
+      document.addEventListener('pointerup', once, true);
+    }),
     // Returns the FCM token; asks permission when ask is true.
     token: async (ask) => {
       if (!window.shopPush.supported()) throw new Error('unsupported');
