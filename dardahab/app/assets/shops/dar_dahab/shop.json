@@ -1,0 +1,31 @@
+{
+  "shop_id": "dar_dahab",
+  "name_ar": "دار دهب",
+  "name_en": "Dar Dahab",
+  "customer_no": 1,
+  "owner": "عبد الرحمن",
+  "tagline_ar": "حسابات المبيعات والمشتريات",
+  "logo": "logo.png",
+  "logo_mask": "logo_mask.png",
+  "colors": {
+    "bg": "#F7F3ED",
+    "card": "#FCFAF7",
+    "line": "#D6CBBE",
+    "text": "#2B1F1A",
+    "label": "#6F5E54",
+    "value": "#4A332C",
+    "primary": "#C9A44A",
+    "primary_press": "#B38F3C",
+    "soft": "#EAE2D7",
+    "danger": "#A23B2A",
+    "ok": "#4D6B2A"
+  },
+  "supabase_url": "https://llzpjbbgmauobyykajtg.supabase.co",
+  "supabase_anon_key": "sb_publishable_sQ3bHS7aeIIlDioLahwEWQ_iJ3c8Qw_",
+  "google_enabled": false,
+  "hub_url": "https://izvrjdxmwscsieykrrgl.supabase.co",
+  "hub_key": "sb_publishable_SkDPCOrY7X7po4X52JOk5Q_H_VlCxG0",
+  "app_id": "app.goldshop.dardahab",
+  "display_name": "دار دهب",
+  "exe_name": "DarDahab"
+}

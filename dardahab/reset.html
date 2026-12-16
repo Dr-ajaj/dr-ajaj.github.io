@@ -1,0 +1,13 @@
+<!doctype html><html lang="ar" dir="rtl"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>كلمة سر جديدة</title>
+<style>body{margin:0;min-height:100vh;display:flex;align-items:center;justify-content:center;background:#f4eee2;color:#2a1f1a;font-family:system-ui,sans-serif}form{width:min(340px,90vw);text-align:center}h1{color:#b18b34;font-size:22px}input,button{width:100%;box-sizing:border-box;padding:12px;margin:6px 0;border-radius:999px;border:1px solid #c9b98f;font-size:16px}button{background:#b18b34;color:#fff;border:0}#m{min-height:24px}</style></head>
+<body><form id="f"><h1>كلمة سر جديدة</h1><input id="p" type="password" minlength="6" placeholder="كلمة السر الجديدة" required><button>حفظ</button><p id="m"></p></form>
+<script type="module">
+import {createClient} from 'https://esm.sh/@supabase/supabase-js@2';
+const SUPABASE_URL='https://llzpjbbgmauobyykajtg.supabase.co',SUPABASE_ANON_KEY='sb_publishable_sQ3bHS7aeIIlDioLahwEWQ_iJ3c8Qw_';
+const sb=createClient(SUPABASE_URL,SUPABASE_ANON_KEY,{auth:{flowType:'implicit',detectSessionInUrl:true,persistSession:false}}),m=document.getElementById('m');
+const q=new URLSearchParams(location.search),h=new URLSearchParams(location.hash.slice(1));
+let ready=(async()=>{if(q.get('token_hash'))await sb.auth.verifyOtp({token_hash:q.get('token_hash'),type:'recovery'});else if(h.get('access_token'))await sb.auth.setSession({access_token:h.get('access_token'),refresh_token:h.get('refresh_token')});const {data}=await sb.auth.getSession();if(!data.session)m.textContent='الرابط منتهي أو مستخدم، اطلب رابط جديد من التطبيق';})();
+document.getElementById('f').onsubmit=async e=>{e.preventDefault();await ready;
+const {error}=await sb.auth.updateUser({password:document.getElementById('p').value});
+m.textContent=error?'تعذّر الحفظ: '+error.message:'تم تغيير كلمة السر ✅ ارجع للتطبيق وسجّل دخول';};
+</script></body></html>

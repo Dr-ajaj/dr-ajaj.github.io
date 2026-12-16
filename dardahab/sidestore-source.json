@@ -1,0 +1,65 @@
+{
+  "name": "دار دهب",
+  "identifier": "app.goldshop.dardahab.source",
+  "subtitle": "Dar Dahab",
+  "description": "دار دهب",
+  "iconURL": "https://dr-ajaj.github.io/dardahab/icon.png",
+  "tintColor": "B8892B",
+  "website": "https://dr-ajaj.github.io/dardahab/",
+  "sourceURL": "https://dr-ajaj.github.io/dardahab/sidestore-source.json",
+  "apps": [
+    {
+      "name": "دار دهب",
+      "bundleIdentifier": "app.goldshop.dardahab",
+      "developerName": "دار دهب",
+      "subtitle": "Dar Dahab",
+      "localizedDescription": "دار دهب - Dar Dahab",
+      "iconURL": "https://dr-ajaj.github.io/dardahab/icon.png",
+      "tintColor": "B8892B",
+      "screenshotURLs": [],
+      "versions": [
+        {
+          "version": "1.3.11",
+          "buildVersion": "25",
+          "date": "2026-12-09T10:45:44Z",
+          "downloadURL": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.11.ipa",
+          "size": 11489678,
+          "minOSVersion": "15.0",
+          "localizedDescription": "دار دهب 1.3.11"
+        },
+        {
+          "version": "1.3.3",
+          "buildVersion": "17",
+          "date": "2026-12-02T17:47:57Z",
+          "downloadURL": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.3.ipa",
+          "size": 11466027,
+          "minOSVersion": "15.0",
+          "localizedDescription": "دار دهب 1.3.3"
+        },
+        {
+          "version": "1.2.9",
+          "buildVersion": "13",
+          "date": "2026-12-02T13:19:44Z",
+          "downloadURL": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.2.9.ipa",
+          "size": 11371903,
+          "minOSVersion": "15.0",
+          "localizedDescription": "دار دهب 1.2.9"
+        },
+        {
+          "version": "1.2.8",
+          "buildVersion": "12",
+          "date": "2026-12-02T10:29:32Z",
+          "downloadURL": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.2.8.ipa",
+          "size": 11364877,
+          "minOSVersion": "15.0",
+          "localizedDescription": "دار دهب 1.2.8"
+        }
+      ],
+      "version": "1.3.11",
+      "versionDate": "2026-12-09T10:45:44Z",
+      "downloadURL": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.11.ipa",
+      "size": 11489678
+    }
+  ],
+  "news": []
+}
