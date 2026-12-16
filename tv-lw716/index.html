@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=1920">
+<title>دار دهب</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',sans-serif;overflow:hidden}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
+.frame{position:absolute;inset:18px;border:2px solid #C9A44A;border-radius:28px;overflow:hidden}
+.gold{color:#C9A44A}.muted{color:#A8978A}
+.top{height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 50px;border-bottom:1px solid #4A332C}
+.title{font-size:40px;font-weight:700}
+.clock{font-size:44px;font-weight:700;direction:ltr;text-align:left}
+.date{font-size:22px}
+.body{position:absolute;top:150px;bottom:0;left:0;right:0;display:flex;gap:24px;padding:24px}
+.card{background:#2B1F1A;border:1px solid #4A332C;border-radius:24px}
+.col{width:700px;padding:22px 28px;display:flex;flex-direction:column}
+.col h2{font-size:30px;margin-bottom:6px}
+.oz{height:190px;direction:ltr;border-bottom:1px solid #4A332C;margin:0 -8px 4px;overflow:hidden}
+.oz .tradingview-widget-container{transform:scale(2.6);transform-origin:top left;width:38.4%;margin-top:6px}
+.row{display:grid;grid-template-columns:92px 1fr 1fr;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid #3a2a24}
+.row .u{font-size:22px;color:#CFC3B5}.row .k{font-size:20px;color:#A8978A}.row .s{font-size:13px}
+.row.key{padding:10px 0}.row.key .u{font-size:34px;color:#F0E8DC}.row.key .k{font-size:27px;color:#C9A44A}.row.key .s{font-size:15px}
+.row:last-of-type{border-bottom:0}
+.k{font-size:26px;font-weight:700}
+.v .l{font-size:16px}
+.v .u{font-weight:700;direction:ltr;text-align:right}
+.v .s{font-size:15px;white-space:nowrap;direction:ltr;text-align:right;color:#A8978A}
+.hd{display:grid;grid-template-columns:92px 1fr 1fr;gap:14px;font-size:18px;padding-top:6px}
+.foot{margin-top:auto;font-size:16px}
+.chart{flex:1;overflow:hidden;padding:8px}
+.tradingview-widget-copyright{font-size:13px;text-align:left;direction:ltr;padding:6px 10px}
+.tradingview-widget-copyright a{color:#7d6d62;text-decoration:none}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="frame">
+  <div class="top">
+    <img src="logo_dark.png" style="height:120px" alt="دار دهب">
+    <div class="title gold">سعر الذهب العالمي مباشر</div>
+    <div><div class="clock" id="clock">--:--</div><div class="date muted" id="date"></div></div>
+  </div>
+  <div class="body">
+    <div class="card col">
+      <h2 class="gold">أسعار دار دهب اليوم</h2>
+      <div class="oz" style="position:relative"><div style="position:absolute;right:8px;bottom:18px;direction:rtl;text-align:right;z-index:2"><div class="gold" style="font-size:34px;font-weight:700">الأونصة</div><div class="muted" style="font-size:18px">مباشر بالدولار</div></div>
+        <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
+        {"symbol":"TVC:GOLD","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"ar_AE"}
+        </script></div>
+      </div>
+      <div class="hd muted"><div>الغرام</div><div>مبيع</div><div>شراء</div></div>
+      <div id="rows"></div>
+      <div class="foot muted" id="foot"></div>
+    </div>
+    <div class="card chart">
+      <div class="tradingview-widget-container" style="height:100%;width:100%">
+        <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
+        <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener" target="_blank">by TradingView</a></div>
+        <script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
+        {"autosize":true,"symbol":"TVC:GOLD","interval":"15","timezone":"Asia/Damascus","theme":"dark","style":"1","locale":"ar_AE","hide_top_toolbar":true,"hide_side_toolbar":true,"allow_symbol_change":false,"save_image":false,"backgroundColor":"#1E1613","gridColor":"rgba(201,164,74,0.08)","support_host":"https://www.tradingview.com"}
+        </script>
+      </div>
+    </div>
+  </div>
+</div></div>
+<script>
+// Dar Dahab server (public URL + publishable key, same as the app's shops/dar_dahab/shop.json).
+const SB_URL = 'https://llzpjbbgmauobyykajtg.supabase.co';
+const SB_KEY = 'sb_publishable_sQ3bHS7aeIIlDioLahwEWQ_iJ3c8Qw_';
+const KARATS = [24, 22, 21, 18, 14];           // gold_core `karats`
+const DEMO = new URLSearchParams(location.search).has('demo');
+
+// Fit the 1920×1080 stage to any screen.
+function fit(){const s=Math.min(innerWidth/1920,innerHeight/1080);const st=document.getElementById('stage');st.style.transform=`scale(${s})`;st.style.left=((innerWidth-1920*s)/2)+'px';st.style.top=((innerHeight-1080*s)/2)+'px';}
+addEventListener('resize',fit);fit();
+
+// Clock (Damascus).
+const days=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const months=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+function tick(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Damascus'}));
+  document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  document.getElementById('date').textContent=`${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;}
+setInterval(tick,1000);tick();
+
+// Number formats, same as the app (gold_core format.dart: f2, fmtL, liraNumText).
+const group=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+const f2=n=>Number(n).toFixed(2);
+function fmtL(n){let v=Math.round(n*100)/100;const neg=v<0;v=Math.abs(v);const [i,d]=String(v).split('.');return (neg?'-':'')+group(i)+(d?'.'+d:'');}
+function liraNum(n,mode){if(mode==='old')return fmtL(n*100);if(mode==='new')return fmtL(n);return `${fmtL(n)} · ${fmtL(n*100)} قديمة`;}
+function modeOf(v){return v==='new'||v==='newLira'?'new':v==='old'||v==='oldLira'?'old':'both';}
+
+// Merge exactly like the app (live_prices_service.dart `current`): manual wins per karat.
+function render(d){
+  const set=d.settings||{};
+  const gold=Object.assign({},(d.gold&&d.gold.gold)||{},set.manual_gold||{});
+  const fx=set.manual_fx?{buy:set.manual_fx.buy,sell:set.manual_fx.sell}:(d.fx||null);
+  const conv=fx?(set.conv_side==='buy'?fx.buy:fx.sell):null;
+  const mode=modeOf(set.lira_mode);
+  const cell=(lbl,usd)=>usd==null?'<div class="v"><div class="u">—</div></div>':
+    `<div class="v"><div class="u">${f2(usd)} $</div>${conv!=null?`<div class="s">≈ ${liraNum(usd*conv,mode)} ل.س</div>`:''}</div>`;
+  let h='';
+  for(const k of KARATS){const p=gold[String(k)];if(!p)continue;h+=`<div class="row${k===21||k===18?' key':''}"><div class="k">عيار ${k}</div>${cell('مبيع',p.usd_sell)}${cell('شراء',p.usd_buy)}</div>`;}
+  if(fx)h+=`<div class="row"><div class="k">الدولار</div><div class="v"><div class="u">${liraNum(fx.sell,mode)}</div></div><div class="v"><div class="u">${liraNum(fx.buy,mode)}</div></div></div>`;
+  document.getElementById('rows').innerHTML=h||'<div class="muted" style="font-size:22px;padding:20px 0">ما في أسعار محفوظة بعد</div>';
+  const t=d.gold&&d.gold.taken_at?new Date(d.gold.taken_at).toLocaleTimeString('ar-SY',{timeZone:'Asia/Damascus',hour:'2-digit',minute:'2-digit'}):'';
+  document.getElementById('foot').textContent='الغرام بالدولار، وتحته بالليرة السورية'+(t?` · آخر تحديث ${t}`:'')+(DEMO?' · أرقام تجريبية':'');
+}
+const SAMPLE={gold:{taken_at:new Date().toISOString(),gold:{"24":{usd_buy:116.2,usd_sell:117.1},"22":{usd_buy:106.5,usd_sell:107.3},"21":{usd_buy:101.7,usd_sell:102.4},"18":{usd_buy:87.1,usd_sell:87.8},"14":{usd_buy:67.8,usd_sell:68.3}}},fx:{buy:118.5,sell:119},settings:{conv_side:'sell',lira_mode:'both'}};
+async function load(){
+  if(DEMO){render(SAMPLE);return;}
+  try{const r=await fetch(SB_URL+'/rest/v1/rpc/screen_prices',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:'{}'});
+    if(r.ok)render(await r.json());}catch(e){/* keep the last prices on screen */}
+}
+load();setInterval(load,60*1000);
+// TV: first OK press / click asks the browser for full screen (hides its bars where supported).
+function goFull(){const e=document.documentElement;const f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!document.fullscreenElement&&!document.webkitFullscreenElement){try{f.call(e);}catch(_){}}}
+addEventListener('keydown',goFull);addEventListener('click',goFull);
+// Reload once a day so the page never runs stale.
+setTimeout(()=>location.reload(),24*3600*1000);
+</script>
+</body>
+</html>
