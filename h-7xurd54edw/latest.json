@@ -1,7 +1,7 @@
 {
   "name_ar": "قاعدة البيانات",
-  "version": "0.0.18",
-  "build": 18,
+  "version": "0.0.19",
+  "build": 19,
   "required": false,
   "date": "2026-12-16T13:30:03Z",
   "page_url": "https://dr-ajaj.github.io/h-7xurd54edw/",
@@ -21,8 +21,8 @@
       "zip_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.6-windows.zip"
     },
     "web": {
-      "version": "0.0.18",
-      "build": 18,
+      "version": "0.0.19",
+      "build": 19,
       "url": "https://dr-ajaj.github.io/h-7xurd54edw/app/"
     },
     "macos": {
