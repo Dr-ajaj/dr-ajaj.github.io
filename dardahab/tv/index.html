@@ -39,7 +39,7 @@ html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'N
 <body>
 <div class="stage" id="stage"><div class="frame">
   <div class="top">
-    <img src="logo_dark.png" style="height:120px" alt="دار دهب">
+    <img src="logo_wide.png" style="height:96px" alt="دار دهب">
     <div class="title gold">سعر الذهب العالمي مباشر</div>
     <div><div class="clock" id="clock">--:--</div><div class="date muted" id="date"></div></div>
   </div>
@@ -82,7 +82,7 @@ addEventListener('resize',fit);fit();
 const days=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
 const months=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
 function tick(){const d=new Date(new Date().toLocaleString('en-US',{timeZone:'Asia/Damascus'}));
-  document.getElementById('clock').textContent=String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0');
+  const h=d.getHours()%12||12;document.getElementById('clock').textContent=h+':'+String(d.getMinutes()).padStart(2,'0')+' '+(d.getHours()<12?'ص':'م');
   document.getElementById('date').textContent=`${days[d.getDay()]} ${d.getDate()} ${months[d.getMonth()]} ${d.getFullYear()}`;}
 setInterval(tick,1000);tick();
 
@@ -100,10 +100,11 @@ function render(d){
   const fx=set.manual_fx?{buy:set.manual_fx.buy,sell:set.manual_fx.sell}:(d.fx||null);
   const conv=fx?(set.conv_side==='buy'?fx.buy:fx.sell):null;
   const mode=modeOf(set.lira_mode);
-  const cell=(lbl,usd)=>usd==null?'<div class="v"><div class="u">—</div></div>':
-    `<div class="v"><div class="u">${f2(usd)} $</div>${conv!=null?`<div class="s">≈ ${liraNum(usd*conv,mode)} ل.س</div>`:''}</div>`;
+  // Official lira gram from the authority when the server stored it, else ≈ USD × rate.
+  const cell=(lbl,usd,syp)=>usd==null?'<div class="v"><div class="u">—</div></div>':
+    `<div class="v"><div class="u">${f2(usd)} $</div>${syp!=null?`<div class="s">${liraNum(syp,mode)} ل.س</div>`:conv!=null?`<div class="s">≈ ${liraNum(usd*conv,mode)} ل.س</div>`:''}</div>`;
   let h='';
-  for(const k of KARATS){const p=gold[String(k)];if(!p)continue;h+=`<div class="row${k===21||k===18?' key':''}"><div class="k">عيار ${k}</div>${cell('مبيع',p.usd_sell)}${cell('شراء',p.usd_buy)}</div>`;}
+  for(const k of KARATS){const p=gold[String(k)];if(!p)continue;h+=`<div class="row${k===21||k===18?' key':''}"><div class="k">عيار ${k}</div>${cell('مبيع',p.usd_sell,p.syp_sell)}${cell('شراء',p.usd_buy,p.syp_buy)}</div>`;}
   if(fx)h+=`<div class="row"><div class="k">الدولار</div><div class="v"><div class="u">${liraNum(fx.sell,mode)}</div></div><div class="v"><div class="u">${liraNum(fx.buy,mode)}</div></div></div>`;
   document.getElementById('rows').innerHTML=h||'<div class="muted" style="font-size:22px;padding:20px 0">ما في أسعار محفوظة بعد</div>';
   const t=d.gold&&d.gold.taken_at?new Date(d.gold.taken_at).toLocaleTimeString('ar-SY',{timeZone:'Asia/Damascus',hour:'2-digit',minute:'2-digit'}):'';
