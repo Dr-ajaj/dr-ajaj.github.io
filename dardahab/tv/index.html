@@ -32,6 +32,16 @@ html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'N
 .hd{display:grid;grid-template-columns:92px 1fr 1fr;gap:14px;font-size:18px;padding-top:6px}
 .foot{margin-top:auto;font-size:16px}
 .chart{flex:1;overflow:hidden;padding:8px}
+.logo{position:relative;display:inline-block;height:96px}
+.logo img{height:96px;display:block}
+/* Shine: a light band sweeps over the logo's own glyphs only (masked by the logo's alpha). */
+.logo::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 42%,rgba(255,244,214,.9) 50%,transparent 58%) no-repeat;
+  background-size:250% 100%;background-position:150% 0;
+  -webkit-mask:url(logo_wide.png) center/contain no-repeat;mask:url(logo_wide.png) center/contain no-repeat;
+  animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+#table{cursor:pointer}
 .tradingview-widget-copyright{font-size:13px;text-align:left;direction:ltr;padding:6px 10px}
 .tradingview-widget-copyright a{color:#7d6d62;text-decoration:none}
 </style>
@@ -39,7 +49,7 @@ html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'N
 <body>
 <div class="stage" id="stage"><div class="frame">
   <div class="top">
-    <img src="logo_wide.png" style="height:96px" alt="دار دهب">
+    <span class="logo"><img src="logo_wide.png" alt="دار دهب"></span>
     <div class="title gold">سعر الذهب العالمي مباشر</div>
     <div><div class="clock" id="clock">--:--</div><div class="date muted" id="date"></div></div>
   </div>
@@ -52,8 +62,8 @@ html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'N
         {"symbol":"TVC:GOLD","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"ar_AE"}
         </script></div>
       </div>
-      <div class="hd muted"><div>الغرام</div><div>مبيع</div><div>شراء</div></div>
-      <div id="rows"></div>
+      <div id="table"><div class="hd muted"><div>الغرام</div><div>مبيع</div><div>شراء</div></div>
+      <div id="rows"></div></div>
       <div class="foot muted" id="foot"></div>
     </div>
     <div class="card chart">
@@ -95,22 +105,32 @@ function modeOf(v){return v==='new'||v==='newLira'?'new':v==='old'||v==='oldLira
 
 // Merge exactly like the app (live_prices_service.dart `current`): manual wins per karat.
 function render(d){
+  LAST=d;
   const set=d.settings||{};
   const gold=Object.assign({},(d.gold&&d.gold.gold)||{},set.manual_gold||{});
   const fx=set.manual_fx?{buy:set.manual_fx.buy,sell:set.manual_fx.sell}:(d.fx||null);
   const conv=fx?(set.conv_side==='buy'?fx.buy:fx.sell):null;
   const mode=modeOf(set.lira_mode);
   // Official lira gram from the authority when the server stored it, else ≈ USD × rate.
-  const cell=(lbl,usd,syp)=>usd==null?'<div class="v"><div class="u">—</div></div>':
-    `<div class="v"><div class="u">${f2(usd)} $</div>${syp!=null?`<div class="s">${liraNum(syp,mode)} ل.س</div>`:conv!=null?`<div class="s">≈ ${liraNum(usd*conv,mode)} ل.س</div>`:''}</div>`;
+  // SWAP (tap on the table): lira on the top line, dollar on the bottom line.
+  const cell=(lbl,usd,syp)=>{if(usd==null)return '<div class="v"><div class="u">—</div></div>';
+    const u=`${f2(usd)} $`;
+    const lv=syp!=null?syp:conv!=null?usd*conv:null, ap=syp!=null?'':'≈ ';
+    const l=lv!=null?`${ap}${liraNum(lv,mode)} ل.س`:null;
+    if(SWAP&&lv!=null){// big line: one lira number; old-lira (when shown both) moves to the small line with the dollar.
+      const big=`${ap}<bdi>${liraNum(lv,mode==='old'?'old':'new')}</bdi> <span style="font-size:.5em;color:#A8978A">ل.س</span>`, sm=(mode==='both'?`<bdi>${fmtL(lv*100)}</bdi> قديمة · `:'')+`<bdi>${u}</bdi>`;
+      return `<div class="v"><div class="u" style="white-space:nowrap;direction:rtl">${big}</div><div class="s" style="direction:rtl">${sm}</div></div>`;}
+    return `<div class="v"><div class="u">${u}</div>${l?`<div class="s">${l}</div>`:''}</div>`;};
   let h='';
   for(const k of KARATS){const p=gold[String(k)];if(!p)continue;h+=`<div class="row${k===21||k===18?' key':''}"><div class="k">عيار ${k}</div>${cell('مبيع',p.usd_sell,p.syp_sell)}${cell('شراء',p.usd_buy,p.syp_buy)}</div>`;}
   if(fx)h+=`<div class="row"><div class="k">الدولار</div><div class="v"><div class="u">${liraNum(fx.sell,mode)}</div></div><div class="v"><div class="u">${liraNum(fx.buy,mode)}</div></div></div>`;
   document.getElementById('rows').innerHTML=h||'<div class="muted" style="font-size:22px;padding:20px 0">ما في أسعار محفوظة بعد</div>';
   const t=d.gold&&d.gold.taken_at?new Date(d.gold.taken_at).toLocaleTimeString('ar-SY',{timeZone:'Asia/Damascus',hour:'2-digit',minute:'2-digit'}):'';
-  document.getElementById('foot').textContent='الغرام بالدولار، وتحته بالليرة السورية'+(t?` · آخر تحديث ${t}`:'')+(DEMO?' · أرقام تجريبية':'');
+  document.getElementById('foot').textContent=(SWAP?'الغرام بالليرة السورية، وتحته بالدولار':'الغرام بالدولار، وتحته بالليرة السورية')+(t?` · آخر تحديث ${t}`:'')+(DEMO?' · أرقام تجريبية':'');
 }
 const SAMPLE={gold:{taken_at:new Date().toISOString(),gold:{"24":{usd_buy:116.2,usd_sell:117.1},"22":{usd_buy:106.5,usd_sell:107.3},"21":{usd_buy:101.7,usd_sell:102.4},"18":{usd_buy:87.1,usd_sell:87.8},"14":{usd_buy:67.8,usd_sell:68.3}}},fx:{buy:118.5,sell:119},settings:{conv_side:'sell',lira_mode:'both'}};
+let SWAP=localStorage.getItem('tvSwap')==='1', LAST=null;
+document.getElementById('table').addEventListener('click',()=>{SWAP=!SWAP;localStorage.setItem('tvSwap',SWAP?'1':'0');if(LAST)render(LAST);});
 async function load(){
   if(DEMO){render(SAMPLE);return;}
   try{const r=await fetch(SB_URL+'/rest/v1/rpc/screen_prices',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:'{}'});
