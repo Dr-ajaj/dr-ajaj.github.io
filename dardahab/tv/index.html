@@ -6,29 +6,35 @@
 <meta name="viewport" content="width=1920">
 <title>دار دهب</title>
 <style>
+/* Screen themes (د. محمد 2026-12-19): «dark» = the original look; «dardahab» =
+   Dar Dahab's own app colours (shops/dar_dahab/shop.json). Picked in the
+   Dar Dahab app or the hub (shop_settings.screen_theme), ?theme= for previews. */
+:root{--bg:#1E1613;--card:#2B1F1A;--text:#F0E8DC;--gold:#C9A44A;--muted:#A8978A;--edge:#4A332C;--row:#3a2a24;--sub:#CFC3B5;--tvlink:#7d6d62;--shine:rgba(255,244,214,.9)}
+html.t-dardahab .logo::after{-webkit-mask-image:url(logo_wide_light.png);mask-image:url(logo_wide_light.png)}
+html.t-dardahab{--bg:#F7F3ED;--card:#FCFAF7;--text:#2B1F1A;--gold:#B38F3C;--muted:#6F5E54;--edge:#D6CBBE;--row:#EAE2D7;--sub:#4A332C;--tvlink:#6F5E54;--shine:rgba(255,255,255,.95)}
 *{box-sizing:border-box;margin:0;padding:0}
-html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',sans-serif;overflow:hidden}
+html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-family:'Noto Kufi Arabic','Noto Sans Arabic','Segoe UI',sans-serif;overflow:hidden}
 .stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0}
-.frame{position:absolute;inset:18px;border:2px solid #C9A44A;border-radius:28px;overflow:hidden}
-.gold{color:#C9A44A}.muted{color:#A8978A}
-.top{height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 50px;border-bottom:1px solid #4A332C}
+.frame{position:absolute;inset:18px;border:2px solid var(--gold);border-radius:28px;overflow:hidden}
+.gold{color:var(--gold)}.muted{color:var(--muted)}
+.top{height:150px;display:flex;align-items:center;justify-content:space-between;padding:0 50px;border-bottom:1px solid var(--edge)}
 .title{font-size:40px;font-weight:700}
 .clock{font-size:44px;font-weight:700;direction:ltr;text-align:left}
 .date{font-size:22px}
 .body{position:absolute;top:150px;bottom:0;left:0;right:0;display:flex;gap:24px;padding:24px}
-.card{background:#2B1F1A;border:1px solid #4A332C;border-radius:24px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:24px}
 .col{width:700px;padding:22px 28px;display:flex;flex-direction:column}
 .col h2{font-size:30px;margin-bottom:6px}
-.oz{height:190px;direction:ltr;border-bottom:1px solid #4A332C;margin:0 -8px 4px;overflow:hidden}
+.oz{height:190px;direction:ltr;border-bottom:1px solid var(--edge);margin:0 -8px 4px;overflow:hidden}
 .oz .tradingview-widget-container{transform:scale(2.6);transform-origin:top left;width:38.4%;margin-top:6px}
-.row{display:grid;grid-template-columns:92px 1fr 1fr;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid #3a2a24}
-.row .u{font-size:22px;color:#CFC3B5}.row .k{font-size:20px;color:#A8978A}.row .s{font-size:13px}
-.row.key{padding:10px 0}.row.key .u{font-size:34px;color:#F0E8DC}.row.key .k{font-size:27px;color:#C9A44A}.row.key .s{font-size:15px}
+.row{display:grid;grid-template-columns:92px 1fr 1fr;align-items:center;gap:14px;padding:5px 0;border-bottom:1px solid var(--row)}
+.row .u{font-size:22px;color:var(--sub)}.row .k{font-size:20px;color:var(--muted)}.row .s{font-size:13px}
+.row.key{padding:10px 0}.row.key .u{font-size:34px;color:var(--text)}.row.key .k{font-size:27px;color:var(--gold)}.row.key .s{font-size:15px}
 .row:last-of-type{border-bottom:0}
 .k{font-size:26px;font-weight:700}
 .v .l{font-size:16px}
 .v .u{font-weight:700;direction:ltr;text-align:right}
-.v .s{font-size:15px;white-space:nowrap;direction:ltr;text-align:right;color:#A8978A}
+.v .s{font-size:15px;white-space:nowrap;direction:ltr;text-align:right;color:var(--muted)}
 .hd{display:grid;grid-template-columns:92px 1fr 1fr;gap:14px;font-size:18px;padding-top:6px}
 .foot{margin-top:auto;font-size:16px}
 .chart{flex:1;overflow:hidden;padding:8px}
@@ -36,20 +42,31 @@ html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'N
 .logo img{height:96px;display:block}
 /* Shine: a light band sweeps over the logo's own glyphs only (masked by the logo's alpha). */
 .logo::after{content:'';position:absolute;inset:0;pointer-events:none;
-  background:linear-gradient(110deg,transparent 42%,rgba(255,244,214,.9) 50%,transparent 58%) no-repeat;
+  background:linear-gradient(110deg,transparent 42%,var(--shine) 50%,transparent 58%) no-repeat;
   background-size:250% 100%;background-position:150% 0;
   -webkit-mask:url(logo_wide.png) center/contain no-repeat;mask:url(logo_wide.png) center/contain no-repeat;
   animation:shine 6s ease-in-out infinite}
 @keyframes shine{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
 #table{cursor:pointer}
 .tradingview-widget-copyright{font-size:13px;text-align:left;direction:ltr;padding:6px 10px}
-.tradingview-widget-copyright a{color:#7d6d62;text-decoration:none}
+.tradingview-widget-copyright a{color:var(--tvlink);text-decoration:none}
 </style>
 </head>
 <body>
+<script>
+// Theme: ?theme= (preview) wins, else the last one the server gave (saved here).
+const THEMES=['dark','dardahab'];
+const TQ=new URLSearchParams(location.search).get('theme');
+const THEME=THEMES.includes(TQ)?TQ:(THEMES.includes(localStorage.getItem('tvTheme'))?localStorage.getItem('tvTheme'):'dark');
+const LIGHT=THEME==='dardahab';
+document.documentElement.className='t-'+THEME;
+// TradingView widgets read their colours from the JSON inside their script tag.
+function tv(src,cfg){const s=document.createElement('script');s.src=src;s.async=true;s.textContent=JSON.stringify(cfg);document.currentScript.parentNode.appendChild(s);}
+</script>
 <div class="stage" id="stage"><div class="frame">
   <div class="top">
-    <span class="logo"><img src="logo_wide.png" alt="دار دهب"></span>
+    <span class="logo"><img id="logoImg" src="logo_wide.png" alt="دار دهب"></span>
+    <script>if(LIGHT){document.getElementById('logoImg').src='logo_wide_light.png';}</script>
     <div class="title gold">سعر الذهب العالمي مباشر</div>
     <div><div class="clock" id="clock">--:--</div><div class="date muted" id="date"></div></div>
   </div>
@@ -58,9 +75,7 @@ html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'N
       <h2 class="gold">أسعار دار دهب اليوم</h2>
       <div class="oz" style="position:relative"><div style="position:absolute;right:8px;bottom:18px;direction:rtl;text-align:right;z-index:2"><div class="gold" style="font-size:34px;font-weight:700">الأونصة</div><div class="muted" style="font-size:18px">مباشر بالدولار</div></div>
         <div class="tradingview-widget-container"><div class="tradingview-widget-container__widget"></div>
-        <script src="https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js" async>
-        {"symbol":"TVC:GOLD","width":"100%","isTransparent":true,"colorTheme":"dark","locale":"ar_AE"}
-        </script></div>
+        <script>tv('https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js',{"symbol":"TVC:GOLD","width":"100%","isTransparent":true,"colorTheme":LIGHT?"light":"dark","locale":"ar_AE"});</script></div>
       </div>
       <div id="table"><div class="hd muted"><div>الغرام</div><div>مبيع</div><div>شراء</div></div>
       <div id="rows"></div></div>
@@ -70,9 +85,7 @@ html,body{width:100%;height:100%;background:#1E1613;color:#F0E8DC;font-family:'N
       <div class="tradingview-widget-container" style="height:100%;width:100%">
         <div class="tradingview-widget-container__widget" style="height:calc(100% - 32px);width:100%"></div>
         <div class="tradingview-widget-copyright"><a href="https://www.tradingview.com/" rel="noopener" target="_blank">by TradingView</a></div>
-        <script src="https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js" async>
-        {"autosize":true,"symbol":"TVC:GOLD","interval":"15","timezone":"Asia/Damascus","theme":"dark","style":"1","locale":"ar_AE","hide_top_toolbar":true,"hide_side_toolbar":true,"allow_symbol_change":false,"save_image":false,"backgroundColor":"#1E1613","gridColor":"rgba(201,164,74,0.08)","support_host":"https://www.tradingview.com"}
-        </script>
+        <script>tv('https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js',{"autosize":true,"symbol":"TVC:GOLD","interval":"15","timezone":"Asia/Damascus","theme":LIGHT?"light":"dark","style":"1","locale":"ar_AE","hide_top_toolbar":true,"hide_side_toolbar":true,"allow_symbol_change":false,"save_image":false,"backgroundColor":LIGHT?"#FCFAF7":"#1E1613","gridColor":LIGHT?"rgba(179,143,60,0.12)":"rgba(201,164,74,0.08)","support_host":"https://www.tradingview.com"});</script>
       </div>
     </div>
   </div>
@@ -107,6 +120,8 @@ function modeOf(v){return v==='new'||v==='newLira'?'new':v==='old'||v==='oldLira
 function render(d){
   LAST=d;
   const set=d.settings||{};
+  const st=typeof set.screen_theme==='string'?set.screen_theme:null;
+  if(!TQ&&st&&THEMES.includes(st)&&st!==THEME){localStorage.setItem('tvTheme',st);location.reload();return;}
   const gold=Object.assign({},(d.gold&&d.gold.gold)||{},set.manual_gold||{});
   const fx=set.manual_fx?{buy:set.manual_fx.buy,sell:set.manual_fx.sell}:(d.fx||null);
   const conv=fx?(set.conv_side==='buy'?fx.buy:fx.sell):null;
@@ -118,7 +133,7 @@ function render(d){
     const lv=syp!=null?syp:conv!=null?usd*conv:null, ap=syp!=null?'':'≈ ';
     const l=lv!=null?`${ap}${liraNum(lv,mode)} ل.س`:null;
     if(SWAP&&lv!=null){// big line: one lira number; old-lira (when shown both) moves to the small line with the dollar.
-      const big=`${ap}<bdi>${liraNum(lv,mode==='old'?'old':'new')}</bdi> <span style="font-size:.5em;color:#A8978A">ل.س</span>`, sm=(mode==='both'?`<bdi>${fmtL(lv*100)}</bdi> قديمة · `:'')+`<bdi>${u}</bdi>`;
+      const big=`${ap}<bdi>${liraNum(lv,mode==='old'?'old':'new')}</bdi> <span style="font-size:.5em;color:var(--muted)">ل.س</span>`, sm=(mode==='both'?`<bdi>${fmtL(lv*100)}</bdi> قديمة · `:'')+`<bdi>${u}</bdi>`;
       return `<div class="v"><div class="u" style="white-space:nowrap;direction:rtl">${big}</div><div class="s" style="direction:rtl">${sm}</div></div>`;}
     return `<div class="v"><div class="u">${u}</div>${l?`<div class="s">${l}</div>`:''}</div>`;};
   let h='';
