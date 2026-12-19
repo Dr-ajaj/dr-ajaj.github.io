@@ -20,6 +20,10 @@
     "danger": "#A23B2A",
     "ok": "#4D6B2A"
   },
+  "screen_themes": [
+    {"id": "dark", "name_ar": "الغامق"},
+    {"id": "dardahab", "name_ar": "دار دهب"}
+  ],
   "supabase_url": "https://llzpjbbgmauobyykajtg.supabase.co",
   "supabase_anon_key": "sb_publishable_sQ3bHS7aeIIlDioLahwEWQ_iJ3c8Qw_",
   "google_enabled": false,
