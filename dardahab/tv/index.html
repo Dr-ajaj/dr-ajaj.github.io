@@ -127,25 +127,28 @@ function render(d){
   const conv=fx?(set.conv_side==='buy'?fx.buy:fx.sell):null;
   const mode=modeOf(set.lira_mode);
   // Official lira gram from the authority when the server stored it, else ≈ USD × rate.
-  // SWAP (tap on the table): lira on the top line, dollar on the bottom line.
+  // SWAP (tap on the table): lira only (big new lira, small old lira), no dollar; dollar row hidden.
   const cell=(lbl,usd,syp)=>{if(usd==null)return '<div class="v"><div class="u">—</div></div>';
     const u=`${f2(usd)} $`;
     const lv=syp!=null?syp:conv!=null?usd*conv:null, ap=syp!=null?'':'≈ ';
     const l=lv!=null?`${ap}${liraNum(lv,mode)} ل.س`:null;
-    if(SWAP&&lv!=null){// big line: one lira number; old-lira (when shown both) moves to the small line with the dollar.
-      const big=`${ap}<bdi>${liraNum(lv,mode==='old'?'old':'new')}</bdi> <span style="font-size:.5em;color:var(--muted)">ل.س</span>`, sm=(mode==='both'?`<bdi>${fmtL(lv*100)}</bdi> قديمة · `:'')+`<bdi>${u}</bdi>`;
-      return `<div class="v"><div class="u" style="white-space:nowrap;direction:rtl">${big}</div><div class="s" style="direction:rtl">${sm}</div></div>`;}
+    if(SWAP&&lv!=null){// big line: one lira number; old lira (when shown both) on the small line.
+      const big=`${ap}<bdi>${liraNum(lv,mode==='old'?'old':'new')}</bdi> <span style="font-size:.5em;color:var(--muted)">ل.س</span>`, sm=mode==='both'?`<bdi>${fmtL(lv*100)}</bdi> قديمة`:'';
+      return `<div class="v"><div class="u" style="white-space:nowrap;direction:rtl">${big}</div>${sm?`<div class="s" style="direction:rtl">${sm}</div>`:''}</div>`;}
     return `<div class="v"><div class="u">${u}</div>${l?`<div class="s">${l}</div>`:''}</div>`;};
   let h='';
   for(const k of KARATS){const p=gold[String(k)];if(!p)continue;h+=`<div class="row${k===21||k===18?' key':''}"><div class="k">عيار ${k}</div>${cell('مبيع',p.usd_sell,p.syp_sell)}${cell('شراء',p.usd_buy,p.syp_buy)}</div>`;}
-  if(fx)h+=`<div class="row"><div class="k">الدولار</div><div class="v"><div class="u">${liraNum(fx.sell,mode)}</div></div><div class="v"><div class="u">${liraNum(fx.buy,mode)}</div></div></div>`;
+  if(fx&&!SWAP)h+=`<div class="row"><div class="k">الدولار</div><div class="v"><div class="u">${liraNum(fx.sell,mode)}</div></div><div class="v"><div class="u">${liraNum(fx.buy,mode)}</div></div></div>`;
   document.getElementById('rows').innerHTML=h||'<div class="muted" style="font-size:22px;padding:20px 0">ما في أسعار محفوظة بعد</div>';
   const t=d.gold&&d.gold.taken_at?new Date(d.gold.taken_at).toLocaleTimeString('ar-SY',{timeZone:'Asia/Damascus',hour:'2-digit',minute:'2-digit'}):'';
-  document.getElementById('foot').textContent=(SWAP?'الغرام بالليرة السورية، وتحته بالدولار':'الغرام بالدولار، وتحته بالليرة السورية')+(t?` · آخر تحديث ${t}`:'')+(DEMO?' · أرقام تجريبية':'');
+  document.getElementById('foot').textContent=(SWAP?'الغرام بالليرة السورية':'الغرام بالدولار، وتحته بالليرة السورية')+(t?` · آخر تحديث ${t}`:'')+(DEMO?' · أرقام تجريبية':'');
 }
 const SAMPLE={gold:{taken_at:new Date().toISOString(),gold:{"24":{usd_buy:116.2,usd_sell:117.1},"22":{usd_buy:106.5,usd_sell:107.3},"21":{usd_buy:101.7,usd_sell:102.4},"18":{usd_buy:87.1,usd_sell:87.8},"14":{usd_buy:67.8,usd_sell:68.3}}},fx:{buy:118.5,sell:119},settings:{conv_side:'sell',lira_mode:'both'}};
-let SWAP=localStorage.getItem('tvSwap')==='1', LAST=null;
-document.getElementById('table').addEventListener('click',()=>{SWAP=!SWAP;localStorage.setItem('tvSwap',SWAP?'1':'0');if(LAST)render(LAST);});
+// Remember the last view on this TV: localStorage + a 10-year cookie (some TV browsers drop one of them).
+function getSwap(){try{const v=localStorage.getItem('tvSwap');if(v!==null)return v==='1';}catch(_){}return /(?:^|;\s*)tvSwap=1/.test(document.cookie);}
+function putSwap(v){try{localStorage.setItem('tvSwap',v?'1':'0');}catch(_){}document.cookie='tvSwap='+(v?'1':'0')+';max-age=315360000;path=/';}
+let SWAP=getSwap(), LAST=null;
+document.getElementById('table').addEventListener('click',()=>{SWAP=!SWAP;putSwap(SWAP);if(LAST)render(LAST);});
 async function load(){
   if(DEMO){render(SAMPLE);return;}
   try{const r=await fetch(SB_URL+'/rest/v1/rpc/screen_prices',{method:'POST',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:'{}'});
