@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Gold Market</title>
+<style>
+body{margin:0;background:#121417;color:#E9ECEF;font-family:system-ui,-apple-system,"Segoe UI",Tahoma,sans-serif;display:flex;min-height:100vh;align-items:center;justify-content:center}
+.c{width:min(420px,92vw);text-align:center;padding:28px 0}
+h1{color:#D4C4A8;margin:8px 0 2px;font-size:28px}
+.s{color:#8C939C;font-size:14px;margin-bottom:22px}
+.tag{display:inline-block;background:#4D3F24;color:#D6AE6B;border-radius:99px;padding:3px 12px;font-size:12px;margin-bottom:18px}
+a.b{display:block;background:#D4C4A8;color:#0D1B2A;text-decoration:none;font-weight:700;border-radius:99px;padding:15px;margin:10px 0;font-size:16px}
+a.o{background:transparent;color:#D4C4A8;border:1px solid #D4C4A8}
+.n{color:#8C939C;font-size:13px;line-height:1.8;background:#191C20;border:1px solid #2A2F36;border-radius:18px;padding:12px 16px;margin-top:16px;text-align:right}
+.ic{font-size:44px;color:#D4C4A8}
+</style></head><body><div class="c">
+<div class="ic">◆</div>
+<h1>Gold Market</h1>
+<div class="s">محلات الذهب بمكان واحد · نسخة 0.0.1</div>
+<div class="tag">نسخة تجربة · كل البيانات وهمية</div>
+<div id="main"></div>
+<a class="b o" href="app/">افتح نسخة الويب</a>
+<div class="n" id="note"></div>
+<div class="s" style="margin-top:18px">كل الأجهزة: <a href="dl/gold-market-0.0.4.apk" style="color:#D4C4A8">أندرويد APK</a> · <a href="dl/gold-market-0.0.4-windows.zip" style="color:#D4C4A8">ويندوز</a> · <a href="app/" style="color:#D4C4A8">ويب</a></div>
+</div>
+<script>
+var u=navigator.userAgent,m=document.getElementById('main'),n=document.getElementById('note');
+if(/Android/i.test(u)){m.innerHTML='<a class="b" href="dl/gold-market-0.0.4.apk">نزّل للأندرويد</a>';n.textContent='بعد التنزيل افتح الملف واسمح بالتثبيت من هالمصدر إذا سألك.';}
+else if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1)){m.innerHTML='<a class="b" href="app/">افتح على الآيفون</a>';n.textContent='لتصير متل التطبيق: افتحها بسفاري، اكبس زر المشاركة، وبعدين «إضافة إلى الشاشة الرئيسية».';}
+else if(/Windows/i.test(u)){m.innerHTML='<a class="b" href="dl/gold-market-0.0.4-windows.zip">نزّل للويندوز</a>';n.textContent='فك الضغط عن الملف، وشغّل gold_market.exe.';}
+else{m.innerHTML='<a class="b" href="app/">افتح التطبيق</a>';n.textContent='استعمل نسخة الويب من أي متصفح.';}
+</script></body></html>
