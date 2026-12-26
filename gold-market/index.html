@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="ar" dir="rtl"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#EADFCD">
+<title>Aurelian</title>
+<link rel="icon" href="app/favicon.png">
+<style>
+@font-face{font-family:Zain;src:url(app/assets/assets/fonts/Zain-Regular.ttf);font-weight:400;font-display:swap}
+@font-face{font-family:Zain;src:url(app/assets/assets/fonts/Zain-Bold.ttf);font-weight:700;font-display:swap}
+*{box-sizing:border-box}
+body{margin:0;background:#2C0611;color:#F6ECE3;font:400 17px/1.6 Zain,Tahoma,sans-serif;min-height:100vh;min-height:100svh;display:flex;flex-direction:column;align-items:center;text-align:center;padding:24px}
+main{margin:auto;width:min(300px,100%)}
+.logo{width:150px;height:150px;display:block;margin:0 auto}
+h1{font-size:34px;line-height:1.2;font-weight:700;margin:0 0 34px;direction:ltr}
+.go{display:block;background:#E3C48F;color:#2C0611;text-decoration:none;font-weight:700;font-size:18px;border-radius:99px;padding:10px 20px}
+.go:active{background:#D3B27A}
+#note{color:#DCBCC5;font-size:15px;margin:16px 0 0;min-height:48px}
+nav{display:flex;gap:26px;justify-content:center;font-size:16px}
+nav a{color:#F6ECE3;text-decoration:none;padding:8px 2px}
+nav a[hidden]{display:none}
+a:focus-visible{outline:2px solid #E3C48F;outline-offset:3px;border-radius:99px}
+small{color:#DCBCC5;font-size:13px;margin-top:6px}
+body{background:#EADFCD;color:#2C0611;padding-top:0}
+main{margin:0 auto auto}
+.photo{width:100vw;height:44vh;object-fit:cover;object-position:50% 88%;display:block;margin:0 0 34px;margin-inline:calc(50% - 50vw)}
+.go{background:#4B0C1D;color:#fff}.go:active{background:#2C0611}
+nav a{color:#4B0C1D}#note,small{color:#6E4650}
+.photo{position:relative;height:58vh;height:58svh;margin-bottom:6px;overflow:hidden;--to:to bottom;--a:70%;--b:84%}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 88%;-webkit-mask-image:linear-gradient(var(--to),#000 var(--a),transparent 99%);mask-image:linear-gradient(var(--to),#000 var(--a),transparent 99%)}
+.photo .soft{filter:blur(14px);-webkit-mask-image:linear-gradient(var(--to),transparent var(--a),#000 var(--b),transparent 100%);mask-image:linear-gradient(var(--to),transparent var(--a),#000 var(--b),transparent 100%)}
+@media(min-width:800px) and (orientation:landscape){
+body{padding:24px 24px 24px 50vw}
+.photo{position:fixed;inset:0 auto 0 0;width:60vw;height:100vh;margin:0;--to:to right;--a:89%;--b:94%}
+.photo img{left:-9%;object-position:50% 42%}
+main{margin:auto}}
+</style></head><body>
+<main>
+<div class="photo"><img src="cover.jpg" alt=""><img class="soft" src="cover.jpg" alt=""></div>
+<h1>Aurelian</h1>
+<a class="go" id="go" href="app/">فتح التطبيق</a>
+<p id="note"></p>
+</main>
+<nav><a id="android" href="dl/aurelian-0.0.5.apk">أندرويد</a><a id="windows" href="dl/aurelian-0.0.5-windows.zip">ويندوز</a><a id="web" href="app/">ويب</a></nav>
+<small>نسخة تجريبية 0.0.5</small>
+<script>
+var u=navigator.userAgent,go=document.getElementById('go'),note=document.getElementById('note');
+function pick(id,label,text){var a=document.getElementById(id);go.href=a.getAttribute('href');go.textContent=label;note.textContent=text;a.hidden=true}
+if(/Android/i.test(u))pick('android','تنزيل التطبيق','');
+else if(/iPhone|iPad|iPod/i.test(u)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1))pick('web','فتح التطبيق','من زر المشاركة في سفاري، اختر «إضافة إلى الشاشة الرئيسية».');
+else if(/Windows/i.test(u))pick('windows','تنزيل لويندوز','بعد فك الضغط، شغّل gold_market.exe');
+else pick('web','فتح التطبيق','');
+</script></body></html>
