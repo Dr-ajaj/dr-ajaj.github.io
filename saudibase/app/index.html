@@ -21,6 +21,10 @@
   <style>html,body{margin:0;height:100%;background:#F3F6F2}</style>
 </head>
 <body>
+  <!-- splash -->
+  <div id="splash" style="position:fixed;inset:0;display:flex;align-items:center;justify-content:center"><img src="assets/saudi/saudi_base/logo.png" alt="" width="180"></div>
+  <script>addEventListener('flutter-first-frame', () => document.getElementById('splash')?.remove(), {once: true});</script>
+  <!-- /splash -->
   <script src="push.js"></script>
   <script src="passkey.js"></script>
   <script src="flutter_bootstrap.js" async></script>

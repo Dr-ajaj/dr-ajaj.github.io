@@ -11,6 +11,7 @@
   "logo_mask": "logo_mask.png",
   "logo_gold": false,
   "logo_star": false,
+  "logo_name": true,
   "colors": {
     "bg": "#F3F6F2",
     "card": "#FAFBFA",
