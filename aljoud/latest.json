@@ -1,0 +1,41 @@
+{
+  "shop": "al_joud",
+  "name_ar": "مجوهرات الجود",
+  "name_en": "Al-Joud Jewelry",
+  "version": "1.3.48",
+  "build": 62,
+  "min_build": 1,
+  "required": false,
+  "date": "2026-12-31T11:13:18Z",
+  "release_page": "https://dr-ajaj.github.io/aljoud/",
+  "page_url": "https://dr-ajaj.github.io/aljoud/",
+  "platforms": {
+    "android": {
+      "version": "1.3.48",
+      "display_version": "1.3.48",
+      "build": 62,
+      "min_build": 1,
+      "url": "https://dr-ajaj.github.io/aljoud/dl/al_joud-1.3.48.apk",
+      "size": 74730599,
+      "sha256": "6c39bb63cb3ee3c5f85297020e06080fe4b9bb334fcdec9f5ce9a96c6cfb6760"
+    },
+    "web": {
+      "version": "1.3.48",
+      "display_version": "1.3.48",
+      "build": 62,
+      "min_build": 1,
+      "url": "https://dr-ajaj.github.io/aljoud/app/"
+    },
+    "windows": {
+      "version": "1.3.48",
+      "display_version": "1.3.48",
+      "build": 62,
+      "min_build": 1,
+      "url": "https://dr-ajaj.github.io/aljoud/dl/al_joud-1.3.48-setup.exe",
+      "installer_url": "https://dr-ajaj.github.io/aljoud/dl/al_joud-1.3.48-setup.exe",
+      "zip_url": "https://dr-ajaj.github.io/aljoud/dl/al_joud-1.3.48-windows.zip",
+      "size": 17510230,
+      "sha256": "361761c8eeebd203676ca6fcb7490c771d71accceb57f9082517c42679dbb749"
+    }
+  }
+}

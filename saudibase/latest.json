@@ -1,0 +1,33 @@
+{
+  "shop": "saudi_base",
+  "name_ar": "تجربة السعودية",
+  "name_en": "Saudi Trial",
+  "version": "1.3.40",
+  "build": 54,
+  "min_build": 1,
+  "required": false,
+  "date": "2026-12-27T14:04:52Z",
+  "release_page": "https://dr-ajaj.github.io/saudibase/",
+  "page_url": "https://dr-ajaj.github.io/saudibase/",
+  "platforms": {
+    "android": {
+      "version": "1.3.40",
+      "display_version": "1.3.40",
+      "build": 54,
+      "min_build": 1,
+      "url": "https://dr-ajaj.github.io/saudibase/dl/saudi_base-1.3.40.apk",
+      "size": 73447865,
+      "sha256": "7a57dbf7cbd5a12766cbd53c78ff5fd22193a6a569c7b421625d72b269dc2d06"
+    },
+    "web": {
+      "version": "1.3.40",
+      "display_version": "1.3.40",
+      "build": 54,
+      "min_build": 1,
+      "url": "https://dr-ajaj.github.io/saudibase/app/"
+    }
+  },
+  "coming_soon": [
+    "الفاتورة الضريبية"
+  ]
+}

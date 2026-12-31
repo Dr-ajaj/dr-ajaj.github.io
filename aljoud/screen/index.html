@@ -1,0 +1,209 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="robots" content="noindex,nofollow">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>مجوهرات الجود</title>
+<!-- «شاشة الأسعار» of a Saudi-base shop (2026-12-30): Dar Dahab's own TV
+     screen (shops/dar_dahab/screen/index.html) for the shop's TV link
+     (app/#/prices/<token>, sent here by web_channel.js). Written by
+     tool/publish_web.py from saudi/saudi_base/screen/index.html; the prices
+     come from the shop server's show_page, as in the app. The stage takes
+     the screen's own shape (no empty bands, upright or lying), a tap
+     anywhere puts it in full screen (another tap leaves it), and the live
+     ounce sits at the top of the prices card. -->
+<style>
+@font-face{font-family:'Plex';src:url(../app/assets/assets/fonts/IBMPlexSansArabic-Regular.ttf);font-weight:400}
+@font-face{font-family:'Plex';src:url(../app/assets/assets/fonts/IBMPlexSansArabic-Medium.ttf);font-weight:500}
+@font-face{font-family:'Plex';src:url(../app/assets/assets/fonts/IBMPlexSansArabic-Bold.ttf);font-weight:700}
+@font-face{font-family:'Num';src:url(../app/assets/assets/fonts/Montserrat-Variable.ttf);font-weight:100 900}
+/* «داكنة» = Dar Dahab's dark screen; «ألوان المحل» = the shop's own colours. */
+:root{--bg:#1E1613;--card:#2B1F1A;--text:#F0E8DC;--gold:#C9A44A;--muted:#A8978A;--edge:#4A332C;--row:#3A2A24;--sub:#CFC3B5;--shine:rgba(255,244,214,.9)}
+html.light{--bg:#F6F4F0;--card:#FCFBF9;--text:#3A3632;--gold:#C9A04A;--muted:#625C55;--edge:#D5CFC6;--row:#ECE8E1;--sub:#24221F;--shine:rgba(255,255,255,.95)}
+*{box-sizing:border-box;margin:0;padding:0}
+html,body{width:100%;height:100%;background:var(--bg);color:var(--text);font-family:'Plex','Noto Kufi Arabic','Segoe UI',sans-serif;overflow:hidden;-webkit-tap-highlight-color:transparent;user-select:none}
+.stage{position:absolute;left:0;top:0;width:1920px;height:1080px;transform-origin:0 0;padding:18px}
+.frame{position:relative;width:100%;height:100%;border:2px solid var(--gold);border-radius:28px;overflow:hidden;display:flex;flex-direction:column}
+.gold{color:var(--gold)}.muted{color:var(--muted)}
+.num{font-family:'Num','Plex',sans-serif}
+.top{flex:none;height:150px;display:flex;align-items:center;padding:0 50px;border-bottom:1px solid var(--edge);gap:20px}
+.top .side{width:320px;flex:none}
+.title{flex:1;text-align:center;font-size:40px;font-weight:700;color:var(--gold)}
+.clockbox{display:flex;flex-direction:column;align-items:flex-end}
+.clock{font-size:44px;font-weight:700;direction:ltr;display:flex;align-items:baseline;gap:10px}
+.clock .h{font-family:'Plex',sans-serif;font-size:34px}
+.date{font-size:22px;color:var(--muted)}
+.body{flex:1;min-height:0;display:flex;gap:24px;padding:24px}
+.card{background:var(--card);border:1px solid var(--edge);border-radius:24px}
+.col{width:760px;flex:none;padding:22px 28px 18px;display:flex;flex-direction:column;min-height:0}
+.col h2{font-size:30px;font-weight:700;color:var(--gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.oz{position:relative;flex:none;height:190px;direction:ltr;border-bottom:1px solid var(--edge);margin:0 -8px 4px;overflow:hidden}
+.oz .tradingview-widget-container{transform:scale(2.6);transform-origin:top left;width:38.4%;margin-top:6px}
+.oz .label{position:absolute;right:8px;bottom:18px;direction:rtl;text-align:right;z-index:2;pointer-events:none}
+.oz .label b{display:block;font-size:34px;color:var(--gold)}
+.oz .label span{font-size:18px;color:var(--muted)}
+.hd,.row{display:grid;grid-template-columns:120px 1fr 1fr;gap:14px;align-items:center}
+.one .hd,.one .row{grid-template-columns:120px 1fr}
+.hd{flex:none;font-size:22px;font-weight:500;color:var(--muted);padding:10px 0 4px}
+#rows{flex:1;min-height:0;display:flex;flex-direction:column}
+.row{flex:10;border-bottom:1px solid var(--row);min-height:0}
+.row.key{flex:15}
+.row .k{font-size:27px;font-weight:700;color:var(--muted)}
+.row.key .k{font-size:36px;color:var(--gold)}
+.v{display:flex;align-items:baseline;gap:8px;white-space:nowrap;overflow:hidden}
+.v .n{font-size:32px;font-weight:700;direction:ltr;color:var(--sub)}
+.v .c{font-size:16px;font-weight:500;color:var(--muted)}
+.row.key .v .n{font-size:46px;color:var(--text)}
+.row.key .v .c{font-size:20px}
+.foot{flex:none;padding-top:8px;font-size:17px;color:var(--muted)}
+.chart{flex:1;min-width:0;min-height:0;padding:8px;overflow:hidden}
+.tradingview-widget-copyright{font-size:13px;text-align:left;direction:ltr;padding:6px 10px;font-family:sans-serif}
+.tradingview-widget-copyright a{color:var(--muted);text-decoration:none}
+.logo{position:relative;display:inline-block;height:110px}
+.logo img{height:110px;display:block}
+/* Shine: a light band sweeps over the logo's own shape only. */
+.logo::after{content:'';position:absolute;inset:0;pointer-events:none;
+  background:linear-gradient(110deg,transparent 42%,var(--shine) 50%,transparent 58%) no-repeat;
+  background-size:250% 100%;background-position:150% 0;
+  -webkit-mask:url(logo_mask.png) center/contain no-repeat;mask:url(logo_mask.png) center/contain no-repeat;
+  animation:shine 6s ease-in-out infinite}
+@keyframes shine{0%{background-position:150% 0}45%,100%{background-position:-50% 0}}
+.msg{position:absolute;inset:0;display:none;flex-direction:column;align-items:center;justify-content:center;gap:24px;font-size:22px;color:var(--muted);text-align:center}
+.msg img{height:150px}
+/* Upright (a phone, a TV on its side): the same parts one under the other,
+   on a stage 1080 wide and as tall as the screen; the chart fills the rest. */
+.tall .top{height:230px;flex-direction:column;justify-content:center;padding:18px 40px 14px;gap:8px}
+.tall .top .line{width:100%;flex:1;display:flex;align-items:center;justify-content:space-between}
+.tall .top .side{width:340px}
+.tall .title{flex:none}
+.tall .body{flex-direction:column}
+.tall .col{width:auto;height:880px}
+.tall .col.more{height:960px}
+.top .line{display:contents}
+.tall .top .line{display:flex}
+</style>
+</head>
+<body>
+<div class="stage" id="stage"><div class="frame" id="frame">
+  <div class="top">
+    <div class="line">
+      <div class="side"><span class="logo"><img src="logo.png" alt="مجوهرات الجود"></span></div>
+      <div class="title wide-title">سعر الذهب العالمي مباشر</div>
+      <div class="side clockbox"><div class="clock"><span class="num" id="clock">--:--</span><span class="h" id="half"></span></div><div class="date" id="date"></div></div>
+    </div>
+    <div class="title tall-title">سعر الذهب العالمي مباشر</div>
+  </div>
+  <div class="body">
+    <div class="card col" id="col">
+      <h2 id="head">أسعار مجوهرات الجود اليوم</h2>
+      <div class="oz"><div class="label"><b>الأونصة</b><span>مباشر بالدولار</span></div><div id="quote"></div></div>
+      <div class="hd" id="hd"></div>
+      <div id="rows"></div>
+      <div class="foot" id="foot"></div>
+    </div>
+    <div class="card chart" id="chart"></div>
+  </div>
+  <div class="msg card" id="msg"><img src="logo.png" alt=""><div id="msgText"></div></div>
+</div></div>
+<script>
+const SB_URL='https://cucqucdvfmxboltpdirp.supabase.co', SB_KEY='sb_publishable_LAK58dRXTAVIW1QflYrpSg_V66jk2dK';
+const KARATS=[24,22,21,18], KEY=[21,18];
+const Q=new URLSearchParams(location.search);
+const DEMO=Q.has('demo');
+const TOKEN=((location.hash.match(/^#\/?prices\/([0-9A-Za-z]{6,16})\/?$/)||[])[1]||Q.get('t')||'').toUpperCase();
+const $=id=>document.getElementById(id);
+
+// The stage takes the screen's own shape: 1920 wide lying (taller or wider
+// than 16:9 as the screen is), 1080 wide upright; then it is scaled to fill.
+function fit(){
+  const W=innerWidth,H=innerHeight,tall=H>W;let w,h;
+  if(tall){w=1080;h=1080*H/W;if(h<1600){h=1600;w=1600*W/H;}}
+  else{w=1920;h=1920*H/W;if(h<1080){h=1080;w=1080*W/H;}}
+  document.body.classList.toggle('tall',tall);
+  const st=$('stage');st.style.width=w+'px';st.style.height=h+'px';st.style.transform=`scale(${W/w})`;
+  document.querySelectorAll('.wide-title').forEach(e=>e.style.display=tall?'none':'');
+  document.querySelectorAll('.tall-title').forEach(e=>e.style.display=tall?'':'none');
+}
+addEventListener('resize',fit);addEventListener('orientationchange',()=>setTimeout(fit,200));fit();
+
+// Clock: the screen's own time, 12 hours with ص / م as the app.
+let MONTHS=['كانون الثاني','شباط','آذار','نيسان','أيار','حزيران','تموز','آب','أيلول','تشرين الأول','تشرين الثاني','كانون الأول'];
+const SAUDI_MONTHS=['يناير','فبراير','مارس','أبريل','مايو','يونيو','يوليو','أغسطس','سبتمبر','أكتوبر','نوفمبر','ديسمبر'];
+const DAYS=['الأحد','الإثنين','الثلاثاء','الأربعاء','الخميس','الجمعة','السبت'];
+const two=n=>String(n).padStart(2,'0');
+function tick(){const d=new Date();$('clock').textContent=(d.getHours()%12||12)+':'+two(d.getMinutes());$('half').textContent=d.getHours()<12?'ص':'م';
+  $('date').textContent=`${DAYS[d.getDay()]} ${d.getDate()} ${MONTHS[d.getMonth()]} ${d.getFullYear()}`;}
+setInterval(tick,1000);tick();
+
+// Numbers as the app (gold_core format.dart: fmtL for lira, f2 otherwise).
+const group=s=>s.replace(/\B(?=(\d{3})+(?!\d))/g,',');
+function fmtL(n){let v=Math.round(n*100)/100;const neg=v<0;v=Math.abs(v);const [i,d]=String(v).split('.');return (neg?'-':'')+group(i)+(d?'.'+d:'');}
+const f2=n=>Number(n).toFixed(2);
+
+// TradingView's widgets, as Dar Dahab's screen embeds them.
+let TV='';
+function tv(host,src,cfg,link){host.innerHTML='';const box=document.createElement('div');box.className='tradingview-widget-container';
+  const inner=document.createElement('div');inner.className='tradingview-widget-container__widget';box.appendChild(inner);
+  if(link){box.style.cssText='height:100%;width:100%';inner.style.cssText='height:calc(100% - 32px);width:100%';
+    const l=document.createElement('div');l.className='tradingview-widget-copyright';l.innerHTML='<a href="https://www.tradingview.com/" rel="noopener" target="_blank">by TradingView</a>';box.appendChild(l);}
+  const s=document.createElement('script');s.src=src;s.async=true;s.textContent=JSON.stringify(cfg);box.appendChild(s);host.appendChild(box);}
+function widgets(dark,lira){const key=dark+'|'+lira;if(key===TV)return;TV=key;const css=getComputedStyle(document.documentElement);
+  const bg=css.getPropertyValue(dark?'--bg':'--card').trim(),gold=css.getPropertyValue('--gold').trim();
+  const rgb=gold.length===7?[1,3,5].map(i=>parseInt(gold.substr(i,2),16)).join(','):'201,164,74';
+  tv($('quote'),'https://s3.tradingview.com/external-embedding/embed-widget-single-quote.js',{symbol:'TVC:GOLD',width:'100%',isTransparent:true,colorTheme:dark?'dark':'light',locale:'ar_AE'});
+  tv($('chart'),'https://s3.tradingview.com/external-embedding/embed-widget-advanced-chart.js',{autosize:true,symbol:'TVC:GOLD',interval:'15',timezone:lira?'Asia/Damascus':'Asia/Riyadh',theme:dark?'dark':'light',style:'1',locale:'ar_AE',hide_top_toolbar:true,hide_side_toolbar:true,allow_symbol_change:false,save_image:false,backgroundColor:bg,gridColor:`rgba(${rgb},${dark?.08:.12})`,support_host:'https://www.tradingview.com'},true);}
+
+function message(text){$('msg').style.display='flex';$('msgText').textContent=text;}
+function render(p){
+  if(!p){message('هذا الرابط لم يعد متاحاً');return;}
+  if(p.kind&&p.kind!=='prices'){location.replace('../app/#/'+p.kind+'/'+TOKEN);return;}
+  const gold={};for(const [k,v] of Object.entries(p.gold||{}))if(Array.isArray(v)&&v.length===2)gold[+k]=[+v[0],+v[1]];
+  if(!Object.keys(gold).length){message('لا يوجد سعر بعد');return;}
+  $('msg').style.display='none';
+  const dark=p.dark!==false,lira=p.currency==='SYP';
+  document.documentElement.classList.toggle('light',!dark);
+  MONTHS=lira?MONTHS_SY:SAUDI_MONTHS;tick();
+  widgets(dark,lira);
+  if(p.shop)$('head').textContent='أسعار '+p.shop+' اليوم';
+  const cur=lira?'ل.س':p.currency==='SAR'?'ر.س':'$';
+  const money=v=>lira?fmtL(v):f2(v);
+  const fx=Array.isArray(p.fx)&&p.fx.length===2?[+p.fx[0],+p.fx[1]]:null;
+  const ks=KARATS.filter(k=>gold[k]);
+  const both=ks.some(k=>gold[k][0]!==gold[k][1]);
+  $('col').classList.toggle('one',!both);
+  $('col').classList.toggle('more',ks.length+(fx?1:0)>4);
+  $('hd').innerHTML=`<div>${lira?'الغرام':'الجرام'}</div>`+(both?`<div>${lira?'مبيع':'بيع'}</div><div>شراء</div>`:'<div>السعر</div>');
+  const cell=v=>v==null||isNaN(v)?'<div class="v"><span class="n">—</span></div>':`<div class="v"><span class="n num">${money(v)}</span><span class="c">${cur}</span></div>`;
+  const row=(label,v,key)=>`<div class="row${key?' key':''}"><div class="k">${label}</div>${cell(v[1])}${both?cell(v[0]):''}</div>`;
+  let h='';for(const k of ks)h+=row('عيار '+k,gold[k],KEY.includes(k));
+  if(fx)h+=row('الدولار',fx,false);
+  $('rows').innerHTML=h;
+  const at=p.at?new Date(p.at):null;
+  $('foot').textContent=[lira?'سعر الغرام دون المصنعية':'سعر الجرام دون المصنعية',at&&!isNaN(at)?'آخر تحديث '+two(at.getHours())+':'+two(at.getMinutes()):null,DEMO?'أرقام تجريبية':null].filter(Boolean).join(' · ');
+}
+const MONTHS_SY=MONTHS.slice();
+const SAMPLE={kind:'prices',shop:'مجوهرات الجود',currency:Q.get('currency')||'SYP',dark:Q.get('theme')!=='light',at:new Date().toISOString(),
+  gold:{24:[16500,16800],22:[14729,15015],21:[14300,14600],18:[12200,12500]},fx:(Q.get('currency')||'SYP')==='SYP'?[142,143]:null};
+async function load(){
+  if(DEMO){render(SAMPLE);return;}
+  if(!TOKEN){message('هذا الرابط لم يعد متاحاً');return;}
+  try{const r=await fetch(SB_URL+'/rest/v1/rpc/show_page',{method:'POST',cache:'no-store',headers:{apikey:SB_KEY,'Content-Type':'application/json'},body:JSON.stringify({p_token:TOKEN})});
+    if(r.ok){const t=await r.text();render(t?JSON.parse(t):null);}}catch(e){/* no connection: what is on the screen stays */}
+}
+load();setInterval(load,2*60*1000);
+
+// A tap anywhere: full screen, or out of it again; a TV remote's OK: full screen.
+function isFull(){return !!(document.fullscreenElement||document.webkitFullscreenElement);}
+function goFull(){const e=document.documentElement;const f=e.requestFullscreen||e.webkitRequestFullscreen;if(f&&!isFull()){try{const r=f.call(e);if(r&&r.catch)r.catch(()=>{});}catch(_){}}}
+function leaveFull(){const f=document.exitFullscreen||document.webkitExitFullscreen;if(f&&isFull()){try{const r=f.call(document);if(r&&r.catch)r.catch(()=>{});}catch(_){}}}
+addEventListener('click',()=>isFull()?leaveFull():goFull());
+addEventListener('keydown',goFull);
+// The screen stays on while the page shows (where the browser allows it).
+let lock=null;async function awake(){try{if(navigator.wakeLock&&document.visibilityState==='visible'&&!lock){lock=await navigator.wakeLock.request('screen');lock.addEventListener('release',()=>{lock=null;});}}catch(_){}}
+document.addEventListener('visibilitychange',awake);addEventListener('click',awake);awake();
+// Reload once a day so the page never runs stale.
+setTimeout(()=>location.reload(),24*3600*1000);
+</script>
+</body>
+</html>

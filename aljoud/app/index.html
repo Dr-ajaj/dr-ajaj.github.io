@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <base href="/aljoud/app/">
+  <script src="web_channel.js"></script>
+  <meta charset="UTF-8">
+  <meta content="IE=Edge" http-equiv="X-UA-Compatible">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="مجوهرات الجود">
+  <meta name="theme-color" content="#F6F4F0">
+
+  <!-- iPhone: «إضافة إلى الشاشة الرئيسية» من Safari، وبتفتح بلا شريط Safari -->
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
+  <meta name="apple-mobile-web-app-title" content="مجوهرات الجود">
+  <link rel="apple-touch-icon" href="icons/apple-touch-icon.png">
+  <link rel="icon" type="image/png" href="favicon.png">
+
+  <title>مجوهرات الجود</title>
+  <link rel="manifest" href="manifest.json">
+  <!-- First load: fetch the app, its fonts and the renderer's host in parallel
+       instead of one after the other (the engine asks for the fonts only
+       after main.dart.js has run). Same requests as the engine's, so nothing
+       is downloaded twice. -->
+  <link rel="preconnect" href="https://www.gstatic.com" crossorigin>
+  <link rel="preload" href="main.dart.js" as="script">
+  <link rel="preload" href="assets/assets/fonts/IBMPlexSansArabic-Regular.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/IBMPlexSansArabic-Medium.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/IBMPlexSansArabic-Bold.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/NotoNaskhArabic-Variable.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/assets/fonts/Montserrat-Variable.ttf" as="fetch" crossorigin>
+  <link rel="preload" href="assets/fonts/MaterialIcons-Regular.otf" as="fetch" crossorigin>
+  <style>html,body{margin:0;height:100%;background:#F6F4F0}</style>
+</head>
+<body>
+  <!-- Keeps the browser's install offer if it comes before the app has loaded;
+       the Saudi base app's «ثبّت التطبيق» picks it up (nothing else changes). -->
+  <script>window.addEventListener('beforeinstallprompt',function(e){window.__installPrompt=e;});</script>
+  <script src="push.js"></script>
+  <script src="passkey.js"></script>
+  <script src="flutter_bootstrap.js" async></script>
+</body>
+</html>

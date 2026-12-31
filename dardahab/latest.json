@@ -1,0 +1,53 @@
+{
+  "shop": "dar_dahab",
+  "name_ar": "دار دهب",
+  "name_en": "Dar Dahab",
+  "version": "1.3.34",
+  "build": 48,
+  "min_build": 14,
+  "required": false,
+  "date": "2026-12-31T13:59:17Z",
+  "release_page": "https://dr-ajaj.github.io/dardahab/",
+  "page_url": "https://dr-ajaj.github.io/dardahab/",
+  "sidestore_source": "https://dr-ajaj.github.io/dardahab/sidestore-source.json",
+  "platforms": {
+    "android": {
+      "version": "1.3.34",
+      "display_version": "1.3.34",
+      "build": 48,
+      "min_build": 38,
+      "url": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.34.apk",
+      "size": 84431175,
+      "sha256": "8ffb101c8c559c79aa5f3ca8a54915e0908ea021527fa8f06fbd0b43dd83dc74"
+    },
+    "ios": {
+      "version": "1.3.12",
+      "display_version": "1.3.12",
+      "build": 26,
+      "min_build": 14,
+      "url": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.12.ipa",
+      "size": 11959922
+    },
+    "windows": {
+      "version": "1.3.34",
+      "display_version": "1.3.34",
+      "build": 48,
+      "min_build": 38,
+      "url": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.34-setup.exe",
+      "installer_url": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.34-setup.exe",
+      "zip_url": "https://dr-ajaj.github.io/dardahab/dl/dar_dahab-1.3.34-windows.zip",
+      "size": 21307430,
+      "sha256": "ba2929e045838c87aa2666e1cc6f82dfc6b37c73b99dc681319a229248350eda"
+    },
+    "web": {
+      "version": "1.3.34",
+      "display_version": "1.3.34",
+      "build": 48,
+      "min_build": 38,
+      "url": "https://dr-ajaj.github.io/dardahab/app/"
+    }
+  },
+  "coming_soon": [
+    "تسجيل الدخول بحساب Google"
+  ]
+}
