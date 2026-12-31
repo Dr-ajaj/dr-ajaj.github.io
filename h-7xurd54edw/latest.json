@@ -1,0 +1,37 @@
+{
+  "name_ar": "قاعدة البيانات",
+  "version": "0.0.41",
+  "build": 41,
+  "required": false,
+  "date": "2026-12-30T22:36:24Z",
+  "page_url": "https://dr-ajaj.github.io/h-7xurd54edw/",
+  "platforms": {
+    "android": {
+      "version": "0.0.41",
+      "build": 41,
+      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.41.apk",
+      "size": 68987676,
+      "sha256": "d254254414aa0271e38106455c22ec562688976cb4c27f04224f6f1090cba9c4"
+    },
+    "windows": {
+      "version": "0.0.41",
+      "build": 41,
+      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.41-setup.exe",
+      "size": 13093218,
+      "sha256": "effc4a514f2854e401e43628c6c4b596acb978bcfa56767d431de4c83abd3428",
+      "installer_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.41-setup.exe",
+      "zip_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.41-windows.zip"
+    },
+    "web": {
+      "version": "0.0.41",
+      "build": 41,
+      "url": "https://dr-ajaj.github.io/h-7xurd54edw/app/"
+    },
+    "macos": {
+      "version": "0.0.4",
+      "build": 4,
+      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.4-mac.zip",
+      "size": 19606844
+    }
+  }
+}
