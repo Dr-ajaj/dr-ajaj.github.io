@@ -7,7 +7,7 @@
 // name the published build as one to skip (web_channel), and this shop then
 // opens the one kept before it.
 (function () {
-  var server = "https://cucqucdvfmxboltpdirp.supabase.co", key = "sb_publishable_LAK58dRXTAVIW1QflYrpSg_V66jk2dK", latest = 64, slot = 'webSkip:' + server;
+  var server = "https://cucqucdvfmxboltpdirp.supabase.co", key = "sb_publishable_LAK58dRXTAVIW1QflYrpSg_V66jk2dK", latest = 65, slot = 'webSkip:' + server;
   var here = location.pathname.indexOf('/app-prev/') >= 0;
   function go(previous) {
     if (previous === here) return;
