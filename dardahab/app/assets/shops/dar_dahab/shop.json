@@ -5,6 +5,7 @@
   "customer_no": 1,
   "owner": "عبد الرحمن",
   "tagline_ar": "حسابات المبيعات والمشتريات",
+  "invoice_message": "السيد/ة {name}،\n\nنرفق لكم نسخة من فاتورتكم الإلكترونية لدى دار دهب.\n\nسعدنا باختياركم لنا، ونأمل أن تحمل قطعتكم ذكرى جميلة.\n\nشكراً لثقتكم بنا.\n\nDar Dahab ✦ دار دهـــب\nيُصاغ فيها الذكريات",
   "logo": "logo.png",
   "logo_mask": "logo_mask.png",
   "shamcash_qr": "shamcash_qr.jpg",
