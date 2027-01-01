@@ -34,7 +34,8 @@
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
-  <meta name="apple-mobile-web-app-status-bar-style" content="black">
+  <!-- «default»: the bar over the installed app takes the page's colour. -->
+  <meta name="apple-mobile-web-app-status-bar-style" content="default">
   <meta name="apple-mobile-web-app-title" content="قاعدة البيانات">
   <link rel="apple-touch-icon" href="icons/Icon-192.png">
 
@@ -43,6 +44,68 @@
 
   <title>قاعدة البيانات</title>
   <link rel="manifest" href="manifest.json">
+
+  <!--
+    The colour around the app (status bar, first paint) follows «الشكل».
+    iPadOS 26 reads the page's background and a fixed strip at its top edge,
+    older ones and Android read theme-color. Here with the saved look, before
+    the app loads; then lib/src/page_color_web.dart calls it on every change.
+    The colours are HubColors.bg (lib/src/theme.dart).
+  -->
+  <style>
+    html, body { background-color: var(--hub-bg, #000000); }
+    #hub-top { position: fixed; top: 0; left: 0; right: 0; height: 12px;
+      background-color: var(--hub-bg, #000000); pointer-events: none; }
+  </style>
+  <script>
+    (function () {
+      var shown = '', again = 0;
+      function strip() {
+        if (!document.body) return;
+        var s = document.getElementById('hub-top');
+        if (!s) {
+          s = document.createElement('div');
+          s.id = 'hub-top';
+          document.body.insertBefore(s, document.body.firstChild);
+        }
+        // Taken away and put back: iPadOS then looks at the colour again.
+        s.style.display = 'none';
+        clearTimeout(again);
+        again = setTimeout(function () { s.style.display = 'block'; }, 120);
+      }
+      window.hubPageColor = function (color, dark) {
+        if (color === shown) return;
+        shown = color;
+        var root = document.documentElement;
+        root.style.setProperty('--hub-bg', color);
+        root.style.colorScheme = dark ? 'dark' : 'light';
+        // The same tag that Flutter writes to.
+        var m = document.getElementById('flutterweb-theme');
+        if (!m) {
+          m = document.createElement('meta');
+          m.id = 'flutterweb-theme';
+          m.name = 'theme-color';
+          document.head.appendChild(m);
+        }
+        m.content = color;
+        strip();
+      };
+      var look = null, dark = true;
+      try {
+        look = JSON.parse(localStorage.getItem('flutter.look'));
+        dark = localStorage.getItem('flutter.dark') !== 'false';
+      } catch (e) {}
+      if (look === 'system') {
+        look = window.matchMedia('(prefers-color-scheme: dark)').matches
+          ? 'night' : 'light';
+      }
+      if (!look) look = dark ? 'night' : 'light';
+      window.hubPageColor(
+        { light: '#F4F1DE', dusk: '#2A0F16' }[look] || '#000000',
+        look !== 'light');
+      document.addEventListener('DOMContentLoaded', strip);
+    })();
+  </script>
 </head>
 <body>
   <!--
@@ -56,6 +119,7 @@
   <script src="own_session.js"></script>
   <script src="push.js"></script>
   <script src="passkey.js"></script>
+  <script src="tilt.js"></script>
   <script src="flutter_bootstrap.js" async></script>
 </body>
 </html>

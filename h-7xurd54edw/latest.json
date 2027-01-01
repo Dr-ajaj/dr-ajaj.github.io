@@ -1,30 +1,30 @@
 {
   "name_ar": "قاعدة البيانات",
-  "version": "0.0.42",
-  "build": 42,
+  "version": "0.0.43",
+  "build": 43,
   "required": false,
-  "date": "2026-12-31T11:45:55Z",
+  "date": "2027-01-01T00:04:00Z",
   "page_url": "https://dr-ajaj.github.io/h-7xurd54edw/",
   "platforms": {
     "android": {
-      "version": "0.0.42",
-      "build": 42,
-      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.42.apk",
-      "size": 68987676,
-      "sha256": "4d8cc92ae2e3a2eb8e33143a8319d16b2db9819305405b0f0bcfa6230781daf7"
+      "version": "0.0.43",
+      "build": 43,
+      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.43.apk",
+      "size": 69626984,
+      "sha256": "4b2f476bc2c4e8e659ec0ecef1b3ac7a0fafdf416fc3e20f00c8435a1601fee4"
     },
     "windows": {
-      "version": "0.0.42",
-      "build": 42,
-      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.42-setup.exe",
-      "size": 13092134,
-      "sha256": "f90d6153b4645011fefdaa6b79771afe5b360a33de97eae1fd0615c841035dab",
-      "installer_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.42-setup.exe",
-      "zip_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.42-windows.zip"
+      "version": "0.0.43",
+      "build": 43,
+      "url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.43-setup.exe",
+      "size": 13167552,
+      "sha256": "6bd9188aaf3ce54ef0e016bc36172019322ca4207bd3ab2ce89a4d48f0b7b8c2",
+      "installer_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.43-setup.exe",
+      "zip_url": "https://dr-ajaj.github.io/h-7xurd54edw/dl/qaedat-albayanat-0.0.43-windows.zip"
     },
     "web": {
-      "version": "0.0.42",
-      "build": 42,
+      "version": "0.0.43",
+      "build": 43,
       "url": "https://dr-ajaj.github.io/h-7xurd54edw/app/"
     },
     "macos": {
