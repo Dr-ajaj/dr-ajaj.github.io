@@ -33,29 +33,11 @@
   <!-- <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover"> -->
 
   <!--
-    Is this a fresh opening? The intro shows only then. A page that was loaded
-    again (a reload, or one the device dropped while it was behind) is not,
-    and neither is one opened within 6 hours of last being on screen: an iPad
-    that drops an installed app keeps nothing else to tell it by.
+    The intro shows on every opening of the page, as in the shops' app: swiped
+    away and opened again included. Not for a page the browser itself dropped
+    behind others and loads again.
   -->
-  <script>
-    (function () {
-      var fresh = true;
-      try {
-        var away = Number(localStorage.getItem('hub.away')) || 0;
-        fresh = !sessionStorage.getItem('hub.open') &&
-          !document.wasDiscarded &&
-          Date.now() - away > 6 * 60 * 60 * 1000;
-        sessionStorage.setItem('hub.open', '1');
-        var seen = function () {
-          localStorage.setItem('hub.away', String(Date.now()));
-        };
-        document.addEventListener('visibilitychange', seen);
-        window.addEventListener('pagehide', seen);
-      } catch (e) {}
-      window.hubFreshOpen = fresh;
-    })();
-  </script>
+  <script>window.hubFreshOpen = !document.wasDiscarded;</script>
 
   <!-- iOS meta tags & icons -->
   <meta name="mobile-web-app-capable" content="yes">
